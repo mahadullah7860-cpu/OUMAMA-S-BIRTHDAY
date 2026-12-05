@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffe4ee">
+<title>For Oumama ❤️</title>
+<style>
+:root{--pink:#f7a9c4;--deep:#b83d70;--ink:#633348;--cream:#fff8fb}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:radial-gradient(circle at top,#fff 0,#ffeaf2 48%,#fbd5e4 100%);overflow-x:hidden}
+button,input{font:inherit}
+#app{width:min(760px,100%);margin:0 auto;padding:22px 16px 42px;min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+.progress{display:flex;gap:7px;justify-content:center;margin:0 auto 20px;width:min(420px,90%)}
+.progress span{height:5px;flex:1;border-radius:9px;background:#efc6d5;transition:background .25s}
+.progress span.active{background:var(--deep)}
+.chapter{display:none;animation:enter .45s ease both;text-align:center}
+.chapter.active{display:block}
+@keyframes enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.kicker{letter-spacing:3px;text-transform:uppercase;font:600 11px Arial,sans-serif;color:#a85b7b}
+h1{font-size:clamp(36px,9vw,62px);line-height:1.06;margin:12px 0;color:#a83265}
+h2{font-size:clamp(27px,7vw,42px);margin:10px 0 14px;color:#a83265}
+p{font-size:17px;line-height:1.7;margin:10px auto;max-width:570px}
+.small{font:13px Arial,sans-serif;color:#98667a}
+.card{background:#ffffffbd;border:1px solid #fff;box-shadow:0 16px 45px #b94f7920;border-radius:26px;padding:clamp(22px,5vw,38px);backdrop-filter:blur(8px)}
+.btn{border:0;border-radius:999px;padding:14px 24px;background:var(--deep);color:#fff;cursor:pointer;box-shadow:0 7px 18px #a8326530;transition:transform .18s,filter .18s;margin:8px 5px;font:600 14px Arial,sans-serif}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.05)}
+.btn.secondary{background:#fff;color:var(--deep);border:1px solid #edb7cb;box-shadow:none}
+.envelope{font-size:86px;line-height:1.2;margin:18px 0;filter:drop-shadow(0 8px 8px #b83d7022)}
+.decor{font-size:26px;letter-spacing:9px;margin:15px 0}
+.cake{font-size:100px;margin:10px 0;filter:drop-shadow(0 8px 12px #b83d7020)}
+.balloons{font-size:31px;letter-spacing:8px}
+.photo-frame{position:relative;width:min(390px,82vw);margin:22px auto 16px;padding:11px;background:#fff;border-radius:22px;box-shadow:0 12px 35px #a8326530;transform:rotate(-1deg)}
+.photo-frame:before,.photo-frame:after{position:absolute;font-size:38px;z-index:2;filter:drop-shadow(0 3px 4px #fff)}
+.photo-frame:before{content:"🌷";left:-26px;top:-22px;transform:rotate(-18deg)}
+.photo-frame:after{content:"💗";right:-25px;bottom:-20px;transform:rotate(14deg)}
+#herPhoto{display:block;width:100%;height:430px;max-height:60vh;object-fit:cover;border-radius:14px;background:#fff0f5}
+.upload{display:inline-block;margin-top:12px;padding:11px 16px;border:1px dashed #d98eac;border-radius:18px;background:#fff8fb;font:13px Arial,sans-serif;color:#984469;cursor:pointer}
+.upload input{display:none}
+.letter{text-align:left;white-space:pre-line;font-size:16px;line-height:1.8;background:#fffdfd;padding:23px;border-radius:18px;border:1px solid #f5d5e1}
+.game-buttons{min-height:58px}
+#noBtn{position:relative}
+.final-heart{font-size:72px;animation:pulse 1.3s infinite}
+@keyframes pulse{50%{transform:scale(1.13)}}
+.footer{font:11px Arial,sans-serif;color:#b37a91;text-align:center;margin-top:22px}
+@media(max-width:480px){#herPhoto{height:390px}.card{border-radius:22px}p{font-size:16px}}
+</style>
+</head>
+<body>
+<main id="app">
+  <div class="progress" aria-label="Chapter progress">
+    <span class="active"></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <section class="chapter active" id="chapter1">
+    <div class="card">
+      <div class="kicker">A little surprise, just for you</div>
+      <div class="envelope">💌</div>
+      <div class="decor">🌸 ✨ 🌸</div>
+      <h1>Hey, Oumama!</h1>
+      <p>Someone has made a little something for you. Take a deep breath, smile, and open your surprise. ❤️</p>
+      <button class="btn" onclick="goTo(2)">Open your surprise ✨</button>
+    </div>
+  </section>
+
+  <section class="chapter" id="chapter2">
+    <div class="card">
+      <div class="kicker">Today is all about you</div>
+      <div class="balloons">🎈 🌷 🎈</div>
+      <h1>Happy Birthday!</h1>
+      <div class="cake">🎂</div>
+      <p>May your day be full of happiness, laughter, beautiful moments and everything your heart wishes for.</p>
+      <div class="decor">💗 ✨ 💗</div>
+      <button class="btn" onclick="goTo(3)">A little memory next →</button>
+    </div>
+  </section>
+
+  <section class="chapter" id="chapter3">
+    <div class="card">
+      <div class="kicker">One picture, a lot of memories</div>
+      <h2>My favourite smile 🌷</h2>
+      <p>Some moments don't need a whole album. One picture can be special enough.</p>
+      <div class="photo-frame">
+        <img id="herPhoto" alt="Oumama's special photo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='650'%3E%3Crect width='100%25' height='100%25' fill='%23fff0f5'/%3E%3Ctext x='50%25' y='47%25' text-anchor='middle' font-size='70'%3E🌸%3C/text%3E%3Ctext x='50%25' y='57%25' text-anchor='middle' font-family='Arial' font-size='22' fill='%23a83265'%3EYour favourite photo goes here%3C/text%3E%3C/svg%3E">
+      </div>
+      <label class="upload">＋ Choose her one photo
+        <input id="photoUpload" type="file" accept="image/*">
+      </label>
+      <p class="small">Choose the photo from your phone. It will appear here on this page.</p>
+      <button class="btn" onclick="goTo(4)">Read a little note →</button>
+    </div>
+  </section>
+
+  <section class="chapter" id="chapter4">
+    <div class="card">
+      <div class="kicker">A few words from my heart</div>
+      <h2>Dear Oumama, ❤️</h2>
+      <div class="letter">My Dearest Oumama, ❤️
+
+You came into my life as a friend, and honestly, I never imagined that this friendship would turn into something so special. I never planned for us to come this far, but somewhere along the way, you became someone truly important to me.
+
+I love your nature, the way you are, and all those little things that make you you. What I value most is that even beyond everything, you're still my friend — someone I can laugh with, share things with and be myself around.
+
+I'm genuinely grateful that life brought you into mine. I don't know what the future holds, but I'm happy that you're a part of my life.
+
+Happy Birthday, Oumama. Keep being the beautiful person you are. ❤️
+
+— Mahad</div>
+      <button class="btn" onclick="goTo(5)">One last thing… 💗</button>
+    </div>
+  </section>
+
+  <section class="chapter" id="chapter5">
+    <div class="card">
+      <div class="kicker">Just one important question</div>
+      <div class="final-heart">💖</div>
+      <h2>Will you promise to keep smiling?</h2>
+      <p>Because the world — and the people lucky enough to know you — are better with your smile in it.</p>
+      <div class="game-buttons">
+        <button class="btn" onclick="finish()">YES, always! 💗</button>
+        <button class="btn secondary" id="noBtn" onclick="noThanks()">No 🙈</button>
+      </div>
+      <p id="gameReply" aria-live="polite"></p>
+      <div id="ending" hidden>
+        <div class="decor">🌹 🌸 💕 🌸 🌹</div>
+        <h2>Happy Birthday once again!</h2>
+        <p>Stay happy, stay yourself, and never forget how special you are.</p>
+        <p><strong>With lots of wishes, Mahad ❤️</strong></p>
+        <button class="btn secondary" onclick="goTo(1)">Replay the surprise ↺</button>
+      </div>
+    </div>
+  </section>
+  <div class="footer">Made with care, just for Oumama · by Mahad</div>
+</main>
+
+<script>
+(function(){
+  let current = 1;
+  const chapters = Array.from(document.querySelectorAll('.chapter'));
+  const bars = Array.from(document.querySelectorAll('.progress span'));
+
+  window.goTo = function(number){
+    const next = Math.max(1, Math.min(5, Number(number) || 1));
+    current = next;
+    chapters.forEach((section, index) => {
+      section.classList.toggle('active', index === next - 1);
+    });
+    bars.forEach((bar, index) => {
+      bar.classList.toggle('active', index < next);
+    });
+    window.scrollTo({top:0, behavior:'smooth'});
+  };
+
+  const upload = document.getElementById('photoUpload');
+  upload.addEventListener('change', function(event){
+    const file = event.target.files && event.target.files[0];
+    if(!file) return;
+    if(!file.type.startsWith('image/')) return;
+    const reader = new FileReader();
+    reader.onload = function(e){
+      document.getElementById('herPhoto').src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  window.noThanks = function(){
+    const reply = document.getElementById('gameReply');
+    reply.textContent = "No option? Haha, try again! I know you can do it 😄💗";
+    const no = document.getElementById('noBtn');
+    no.textContent = "Okay, YES! 😅";
+    no.onclick = window.finish;
+  };
+
+  window.finish = function(){
+    document.getElementById('gameReply').textContent = "That's the smile I wanted! 🥹❤️";
+    document.getElementById('ending').hidden = false;
+  };
+})();
+</script>
+</body>
+</html>
